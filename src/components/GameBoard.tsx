@@ -6,7 +6,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { getRow, getValidSwapTargets, hasAnyFaceDownInRow } from '../game/rules';
+import { getRow, getValidSwapTargets } from '../game/rules';
 import { type Card, GRID_COLS, GRID_ROWS, type GameStatus } from '../types/game';
 import { PlayingCard } from './PlayingCard';
 
@@ -82,6 +82,8 @@ export function GameBoard({
     if (swapNonce === 0) return;
     const prevRects = prevRectsRef.current;
     if (prevRects.size === 0) return;
+    // Consume captured rects immediately so subsequent renders never replay the swap
+    prevRectsRef.current = new Map();
 
     const movingNodes: HTMLDivElement[] = [];
 
@@ -104,7 +106,7 @@ export function GameBoard({
     // Force reflow so starting transform commits before animating to 0
     void document.body.offsetHeight;
 
-    requestAnimationFrame(() => {
+    const rafId = requestAnimationFrame(() => {
       movingNodes.forEach((node) => {
         node.style.transition = 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)';
         node.style.transform = 'translate(0px, 0px)';
@@ -119,8 +121,11 @@ export function GameBoard({
       });
     }, 390);
 
-    return () => window.clearTimeout(cleanupTimer);
-  }, [swapNonce, slots]);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(cleanupTimer);
+    };
+  }, [swapNonce]);
 
   const hitTestSlot = useCallback((clientX: number, clientY: number): number | null => {
     for (const [idx, slotEl] of slotNodesRef.current.entries()) {
@@ -300,10 +305,7 @@ export function GameBoard({
                     !dragState?.active;
                   const canDragThis =
                     (status === 'idle' || status === 'playing') &&
-                    card.faceUp &&
-                    ((slotIndex === selectedIndex && selectedCanSwapAnyRow)
-                      ? slots.some((c) => !c.faceUp)
-                      : hasAnyFaceDownInRow(slots, rowIdx));
+                    card.faceUp;
 
                   const dragStyle: CSSProperties | undefined = isDragging && dragState
                     ? {

@@ -52,14 +52,14 @@ export function StatusBanner({
       showKeep = true;
       content = (
         <span className="status-text">
-          Revealed <strong>{name}</strong> — swap with <strong>any</strong> face-down card, or keep in Row {rowNum}.
+          Revealed <strong>{name}</strong> — swap with <strong>any</strong> face-down card or within Row {rowNum}, or keep here.
         </span>
       );
     } else {
       toneClass = 'tone-gold';
       content = (
         <span className="status-text">
-          Selected <strong>{name}</strong> — swap with a face-down card in <strong>Row {rowNum}</strong> only.
+          Selected <strong>{name}</strong> — swap with any card in <strong>Row {rowNum}</strong>.
         </span>
       );
     }

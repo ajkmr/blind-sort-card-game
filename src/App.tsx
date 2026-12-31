@@ -10,8 +10,6 @@ import { dealBoard } from './game/deck';
 import {
   countFaceUp,
   getConflictIndices,
-  getRow,
-  hasAnyFaceDownInRow,
   isBoardComplete,
   isBoardSorted,
   isValidSwapTarget,
@@ -226,15 +224,12 @@ export default function App() {
         return;
       }
 
-      // Case 3: Clicked a different face-up card -> select it for same-row swaps
-      const rowNum = getRow(index);
-      if (!hasAnyFaceDownInRow(slots, rowNum)) {
-        setSelectedIndex(null);
-        setSelectedCanSwapAnyRow(false);
-        showTransientHint(
-          `No face-down cards left in Row ${rowNum + 1} to swap with.`,
-          index,
-        );
+      // Case 3: Clicked a different face-up card -> swap if in same row, else select it
+      if (
+        selectedIndex !== null &&
+        isValidSwapTarget(slots, selectedIndex, selectedCanSwapAnyRow, index)
+      ) {
+        executeSwap(selectedIndex, index);
         return;
       }
 
@@ -248,7 +243,6 @@ export default function App() {
       handleRevealCard,
       selectedCanSwapAnyRow,
       selectedIndex,
-      showTransientHint,
       slots,
       status,
     ],

@@ -118,10 +118,9 @@ export function isValidSwapTarget(
   const toCard = slots[toIndex];
   if (!fromCard || !toCard) return false;
   if (!fromCard.faceUp) return false;
-  if (toCard.faceUp) return false;
 
-  if (canSwapAnyRow) return true;
-  return getRow(fromIndex) === getRow(toIndex);
+  if (getRow(fromIndex) === getRow(toIndex)) return true;
+  return canSwapAnyRow && !toCard.faceUp;
 }
 
 /**

@@ -46,7 +46,7 @@ export function RulesModal({ aceMode, onClose }: RulesModalProps) {
           <li className="rules-item">
             <span className="rules-num">3</span>
             <div>
-              <strong>Same-Row Swaps:</strong> Once kept or swapped, a face-up card is locked to its row, but can still swap with <strong>face-down cards in the same row</strong> at any time. Swapped face-down cards stay face down until clicked.
+              <strong>Same-Row Swaps:</strong> Once kept or swapped, a face-up card is locked to its row, but can swap with <strong>any card in the same row</strong> (face-up or face-down) at any time. Swapped face-down cards stay face down until clicked.
             </div>
           </li>
           <li className="rules-item">

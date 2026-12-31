@@ -25,9 +25,20 @@ export interface GameStats {
   fewestMoves: number | null;
 }
 
+export type BoardTheme =
+  | 'classic'
+  | 'minimal-light'
+  | 'minimal-dark'
+  | 'library'
+  | 'arcade';
+
+export type CardStyle = 'classic' | 'modern' | 'vintage' | 'arcade';
+
 export interface GamePreferences {
   aceMode: AceMode;
   muted: boolean;
+  boardTheme: BoardTheme;
+  cardStyle: CardStyle;
 }
 
 export const GRID_ROWS = 4;

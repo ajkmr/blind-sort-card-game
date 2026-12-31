@@ -145,3 +145,26 @@ export function BrandSpadeIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function PaletteIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 2.5a9.5 9.5 0 1 0 0 19h1.2a2.3 2.3 0 0 0 2.3-2.3c0-.6-.2-1.2-.6-1.6a1.8 1.8 0 0 1 1.3-3h2.1A3.2 3.2 0 0 0 21.5 11.4 9.5 9.5 0 0 0 12 2.5z" />
+      <circle cx="7.5" cy="11.5" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="10.2" cy="7.2" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="7.4" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="17.2" cy="11" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}

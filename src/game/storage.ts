@@ -1,7 +1,27 @@
-import { type GamePreferences, type GameStats } from '../types/game';
+import {
+  type BoardTheme,
+  type CardStyle,
+  type GamePreferences,
+  type GameStats,
+} from '../types/game';
 
 const STATS_KEY = 'blind-sort:stats:v1';
 const PREFS_KEY = 'blind-sort:prefs:v1';
+
+const VALID_BOARD_THEMES: BoardTheme[] = [
+  'classic',
+  'minimal-light',
+  'minimal-dark',
+  'library',
+  'arcade',
+];
+
+const VALID_CARD_STYLES: CardStyle[] = [
+  'classic',
+  'modern',
+  'vintage',
+  'arcade',
+];
 
 export const DEFAULT_STATS: GameStats = {
   gamesPlayed: 0,
@@ -16,6 +36,8 @@ export const DEFAULT_STATS: GameStats = {
 export const DEFAULT_PREFS: GamePreferences = {
   aceMode: 'low',
   muted: false,
+  boardTheme: 'classic',
+  cardStyle: 'classic',
 };
 
 export function loadStats(): GameStats {
@@ -82,6 +104,14 @@ export function loadPreferences(): GamePreferences {
     return {
       aceMode: parsed.aceMode === 'high' ? 'high' : 'low',
       muted: Boolean(parsed.muted),
+      boardTheme:
+        parsed.boardTheme && VALID_BOARD_THEMES.includes(parsed.boardTheme)
+          ? parsed.boardTheme
+          : 'classic',
+      cardStyle:
+        parsed.cardStyle && VALID_CARD_STYLES.includes(parsed.cardStyle)
+          ? parsed.cardStyle
+          : 'classic',
     };
   } catch {
     return { ...DEFAULT_PREFS };

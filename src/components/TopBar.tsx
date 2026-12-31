@@ -3,6 +3,7 @@ import { type AceMode, type GameStats, TOTAL_SLOTS } from '../types/game';
 import {
   BrandSpadeIcon,
   HelpIcon,
+  PaletteIcon,
   RefreshIcon,
   VolumeOffIcon,
   VolumeOnIcon,
@@ -17,6 +18,7 @@ interface TopBarProps {
   muted: boolean;
   onChangeAceMode: (mode: AceMode) => void;
   onToggleMute: () => void;
+  onOpenThemes: () => void;
   onOpenRules: () => void;
   onOpenStats: () => void;
   onNewGame: () => void;
@@ -31,6 +33,7 @@ export function TopBar({
   muted,
   onChangeAceMode,
   onToggleMute,
+  onOpenThemes,
   onOpenRules,
   onOpenStats,
   onNewGame,
@@ -100,6 +103,17 @@ export function TopBar({
             A High
           </button>
         </div>
+
+        <button
+          id="btn-themes"
+          type="button"
+          className="btn-icon"
+          onClick={onOpenThemes}
+          aria-label="Customize board and card design"
+          title="Board & Card Design (T)"
+        >
+          <PaletteIcon />
+        </button>
 
         <button
           id="btn-mute"

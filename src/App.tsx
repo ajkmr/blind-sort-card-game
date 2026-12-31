@@ -4,6 +4,7 @@ import { GameBoard } from './components/GameBoard';
 import { RulesModal } from './components/RulesModal';
 import { StatsModal } from './components/StatsModal';
 import { StatusBanner } from './components/StatusBanner';
+import { ThemeModal } from './components/ThemeModal';
 import { TopBar } from './components/TopBar';
 import { soundEngine } from './game/audio';
 import { dealBoard } from './game/deck';
@@ -24,7 +25,9 @@ import {
 } from './game/storage';
 import {
   type AceMode,
+  type BoardTheme,
   type Card,
+  type CardStyle,
   type GameStats,
   type GameStatus,
 } from './types/game';
@@ -40,6 +43,8 @@ export default function App() {
   const [aceMode, setAceMode] = useState<AceMode>(initialPrefs.aceMode);
   const [roundAceMode, setRoundAceMode] = useState<AceMode>(initialPrefs.aceMode);
   const [muted, setMuted] = useState(initialPrefs.muted);
+  const [boardTheme, setBoardTheme] = useState<BoardTheme>(initialPrefs.boardTheme);
+  const [cardStyle, setCardStyle] = useState<CardStyle>(initialPrefs.cardStyle);
   const [stats, setStats] = useState<GameStats>(() => loadStats());
 
   const [dealKey, setDealKey] = useState(1);
@@ -48,6 +53,7 @@ export default function App() {
   const [shakingIndex, setShakingIndex] = useState<number | null>(null);
   const [hintOverride, setHintOverride] = useState<string | null>(null);
 
+  const [showThemes, setShowThemes] = useState(false);
   const [showRules, setShowRules] = useState(false);
   const [showStats, setShowStats] = useState(false);
   const [showEndModal, setShowEndModal] = useState(false);
@@ -61,6 +67,12 @@ export default function App() {
   useEffect(() => {
     soundEngine.setMuted(muted);
   }, [muted]);
+
+  // Apply board & card theme attributes to the root element
+  useEffect(() => {
+    document.documentElement.dataset.boardTheme = boardTheme;
+    document.documentElement.dataset.cardStyle = cardStyle;
+  }, [boardTheme, cardStyle]);
 
   // Clear deal entrance animation flag shortly after mount/redeal so swaps don't replay it
   useEffect(() => {
@@ -269,19 +281,39 @@ export default function App() {
           setHintOverride(null);
         }, 2600);
       }
-      savePreferences({ aceMode: mode, muted });
+      savePreferences({ aceMode: mode, muted, boardTheme, cardStyle });
       soundEngine.playSelect();
     },
-    [aceMode, muted, status],
+    [aceMode, boardTheme, cardStyle, muted, status],
   );
 
   const handleToggleMute = useCallback(() => {
     setMuted((prev) => {
       const next = !prev;
-      savePreferences({ aceMode, muted: next });
+      savePreferences({ aceMode, muted: next, boardTheme, cardStyle });
       return next;
     });
-  }, [aceMode]);
+  }, [aceMode, boardTheme, cardStyle]);
+
+  const handleChangeBoardTheme = useCallback(
+    (nextTheme: BoardTheme) => {
+      if (nextTheme === boardTheme) return;
+      setBoardTheme(nextTheme);
+      savePreferences({ aceMode, muted, boardTheme: nextTheme, cardStyle });
+      soundEngine.playSelect();
+    },
+    [aceMode, boardTheme, cardStyle, muted],
+  );
+
+  const handleChangeCardStyle = useCallback(
+    (nextStyle: CardStyle) => {
+      if (nextStyle === cardStyle) return;
+      setCardStyle(nextStyle);
+      savePreferences({ aceMode, muted, boardTheme, cardStyle: nextStyle });
+      soundEngine.playSelect();
+    },
+    [aceMode, boardTheme, cardStyle, muted],
+  );
 
   const handleResetStats = useCallback(() => {
     const fresh = { ...DEFAULT_STATS };
@@ -297,14 +329,17 @@ export default function App() {
         return;
       }
       if (e.key === 'Escape') {
-        if (showRules) setShowRules(false);
+        if (showThemes) setShowThemes(false);
+        else if (showRules) setShowRules(false);
         else if (showStats) setShowStats(false);
         else if (showEndModal) setShowEndModal(false);
         else if (selectedIndex !== null) handleKeepSelected();
       } else if (e.key === 'n' || e.key === 'N') {
-        if (!showRules && !showStats) startNewGame();
+        if (!showThemes && !showRules && !showStats) startNewGame();
       } else if (e.key === 'm' || e.key === 'M') {
         handleToggleMute();
+      } else if (e.key === 't' || e.key === 'T') {
+        setShowThemes((v) => !v);
       } else if (e.key === '?') {
         setShowRules((v) => !v);
       }
@@ -318,6 +353,7 @@ export default function App() {
     showEndModal,
     showRules,
     showStats,
+    showThemes,
     startNewGame,
   ]);
 
@@ -334,6 +370,7 @@ export default function App() {
             muted={muted}
             onChangeAceMode={handleChangeAceMode}
             onToggleMute={handleToggleMute}
+            onOpenThemes={() => setShowThemes(true)}
             onOpenRules={() => setShowRules(true)}
             onOpenStats={() => setShowStats(true)}
             onNewGame={startNewGame}
@@ -383,6 +420,16 @@ export default function App() {
           </footer>
         </div>
       </div>
+
+      {showThemes && (
+        <ThemeModal
+          boardTheme={boardTheme}
+          cardStyle={cardStyle}
+          onChangeBoardTheme={handleChangeBoardTheme}
+          onChangeCardStyle={handleChangeCardStyle}
+          onClose={() => setShowThemes(false)}
+        />
+      )}
 
       {showRules && (
         <RulesModal aceMode={aceMode} onClose={() => setShowRules(false)} />

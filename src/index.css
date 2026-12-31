@@ -1322,6 +1322,679 @@ button:focus-visible {
   flex-wrap: wrap;
 }
 
+/* ==========================================================================
+   Theme Picker Modal
+   ========================================================================== */
+
+.theme-modal-card {
+  max-width: 580px;
+}
+
+.theme-section {
+  margin-bottom: 14px;
+}
+
+.theme-section-title {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.theme-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.theme-grid-boards {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.theme-grid-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 580px) {
+  .theme-grid-boards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .theme-grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 6px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text-primary);
+  text-align: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.theme-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-option.is-active {
+  border-color: var(--gold-bright);
+  background: var(--gold-soft);
+  box-shadow: 0 0 0 1px var(--gold-bright), 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.theme-option-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.theme-option-sub {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  line-height: 1.15;
+}
+
+.theme-swatch-board {
+  width: 100%;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: block;
+}
+
+.theme-swatch-board-classic {
+  background: radial-gradient(circle at 50% 45%, #177853 0%, #0b4730 70%, #062b1c 100%);
+  border-color: #d4af5a;
+}
+
+.theme-swatch-board-light {
+  background: linear-gradient(145deg, #f7f6f2 0%, #e7e9ef 100%);
+  border-color: #64748b;
+}
+
+.theme-swatch-board-dark {
+  background: linear-gradient(145deg, #273244 0%, #161d29 100%);
+  border-color: #94a3b8;
+}
+
+.theme-swatch-board-library {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 224, 178, 0.08) 0 4px, transparent 4px 11px),
+    linear-gradient(145deg, #6b4226 0%, #3d2414 100%);
+  border-color: #d6b26e;
+}
+
+.theme-swatch-board-arcade {
+  background: linear-gradient(135deg, #312e81 0%, #1d4ed8 55%, #0ea5e9 100%);
+  border-color: #facc15;
+}
+
+.theme-swatch-cards {
+  position: relative;
+  width: 60px;
+  height: 42px;
+  display: block;
+}
+
+.mini-card {
+  position: absolute;
+  width: 28px;
+  height: 38px;
+  border-radius: 5px;
+  top: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.mini-card-back {
+  left: 8px;
+  transform: rotate(-8deg);
+}
+
+.mini-card-front {
+  right: 8px;
+  transform: rotate(7deg);
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.theme-swatch-card-classic .mini-card-back {
+  background: repeating-linear-gradient(45deg, #7b1724 0 4px, #9b2232 4px 8px);
+  border: 2px solid #fdfaf2;
+}
+.theme-swatch-card-classic .mini-card-front {
+  background: #fdfaf2;
+  color: #1a1b20;
+  border: 1px solid #d4af5a;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.theme-swatch-card-modern .mini-card-back {
+  background: repeating-linear-gradient(135deg, #334155 0 4px, #475569 4px 8px);
+  border: 2px solid #f8fafc;
+}
+.theme-swatch-card-modern .mini-card-front {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  font-family: 'Inter', sans-serif;
+}
+
+.theme-swatch-card-vintage .mini-card-back {
+  background: radial-gradient(circle, #2a5d47 0%, #193b2d 100%);
+  border: 2px solid #efe4c8;
+}
+.theme-swatch-card-vintage .mini-card-front {
+  background: #f5ebd1;
+  color: #2b2115;
+  border: 1.5px solid #b89862;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.theme-swatch-card-arcade .mini-card-back {
+  background: repeating-linear-gradient(-45deg, #06b6d4 0 4px, #2563eb 4px 8px);
+  border: 2px solid #facc15;
+}
+.theme-swatch-card-arcade .mini-card-front {
+  background: #fffbeb;
+  color: #1e1b4b;
+  border: 2px solid #1e1b4b;
+  box-shadow: 2px 2px 0 #1e1b4b;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ==========================================================================
+   Board Themes
+   ========================================================================== */
+
+/* 1. Minimalist — Slate Light */
+:root[data-board-theme='minimal-light'] {
+  --wood-dark: #dce1ea;
+  --wood-mid: #e8ecf2;
+  --wood-highlight: #f3f5f8;
+  --felt-center: #fafaf8;
+  --felt-mid: #f2f3f5;
+  --felt-edge: #e5e8ee;
+  --gold-bright: #1e293b;
+  --gold: #334155;
+  --gold-dim: #94a3b8;
+  --gold-line: rgba(51, 65, 85, 0.28);
+  --gold-soft: rgba(51, 65, 85, 0.1);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+}
+
+:root[data-board-theme='minimal-light'] .felt-table {
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+}
+
+:root[data-board-theme='minimal-light'] .felt-table::before {
+  opacity: 0.05;
+}
+
+:root[data-board-theme='minimal-light'] .felt-table::after {
+  border-color: rgba(100, 116, 139, 0.2);
+}
+
+:root[data-board-theme='minimal-light'] .metrics-bar,
+:root[data-board-theme='minimal-light'] .ace-toggle,
+:root[data-board-theme='minimal-light'] .btn-icon,
+:root[data-board-theme='minimal-light'] .btn-ghost,
+:root[data-board-theme='minimal-light'] .status-banner {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(100, 116, 139, 0.28);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-board-theme='minimal-light'] .brand-emblem {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #0f172a;
+}
+
+:root[data-board-theme='minimal-light'] .brand-title {
+  color: #0f172a;
+  text-shadow: none;
+}
+
+:root[data-board-theme='minimal-light'] .ace-toggle-btn.active,
+:root[data-board-theme='minimal-light'] .btn-gold {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #0f172a;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-board-theme='minimal-light'] .status-banner.tone-gold {
+  background: #eef2ff;
+  border-color: #6366f1;
+}
+
+:root[data-board-theme='minimal-light'] .status-banner.tone-conflict {
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+
+:root[data-board-theme='minimal-light'] .status-banner.tone-win {
+  background: #ecfdf5;
+  border-color: #059669;
+}
+
+:root[data-board-theme='minimal-light'] .status-text strong,
+:root[data-board-theme='minimal-light'] .metric-streak {
+  color: #1e293b;
+}
+
+:root[data-board-theme='minimal-light'] .status-keep-btn {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #0f172a;
+}
+
+:root[data-board-theme='minimal-light'] .row-label,
+:root[data-board-theme='minimal-light'] .row-label-num,
+:root[data-board-theme='minimal-light'] .row-spacer {
+  color: #64748b;
+}
+
+:root[data-board-theme='minimal-light'] .board-row.is-active-row .row-label,
+:root[data-board-theme='minimal-light'] .board-row.is-active-row .row-label-num {
+  color: #0f172a;
+}
+
+:root[data-board-theme='minimal-light'] .card-slot::before {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(100, 116, 139, 0.25);
+}
+
+:root[data-board-theme='minimal-light'] .card-slot-index {
+  color: rgba(15, 23, 42, 0.28);
+}
+
+:root[data-board-theme='minimal-light'] .modal-card {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+}
+
+:root[data-board-theme='minimal-light'] .modal-title,
+:root[data-board-theme='minimal-light'] .stat-tile-value {
+  color: #0f172a;
+}
+
+:root[data-board-theme='minimal-light'] .rules-item,
+:root[data-board-theme='minimal-light'] .rules-order-demo,
+:root[data-board-theme='minimal-light'] .stat-tile,
+:root[data-board-theme='minimal-light'] .theme-option {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #334155;
+}
+
+:root[data-board-theme='minimal-light'] .theme-option.is-active {
+  background: #eef2ff;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 1px #0f172a;
+}
+
+:root[data-board-theme='minimal-light'] .rules-num {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+:root[data-board-theme='minimal-light'] .modal-close {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+:root[data-board-theme='minimal-light'] .status-conflict-count {
+  color: #b91c1c;
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+/* 2. Minimalist — Slate Dark */
+:root[data-board-theme='minimal-dark'] {
+  --wood-dark: #0f172a;
+  --wood-mid: #131c2e;
+  --wood-highlight: #1e293b;
+  --felt-center: #243044;
+  --felt-mid: #1a2333;
+  --felt-edge: #111827;
+  --gold-bright: #e2e8f0;
+  --gold: #94a3b8;
+  --gold-dim: #475569;
+  --gold-line: rgba(148, 163, 184, 0.3);
+  --gold-soft: rgba(148, 163, 184, 0.16);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+}
+
+:root[data-board-theme='minimal-dark'] .felt-table::before {
+  opacity: 0.08;
+}
+
+:root[data-board-theme='minimal-dark'] .metrics-bar,
+:root[data-board-theme='minimal-dark'] .ace-toggle,
+:root[data-board-theme='minimal-dark'] .btn-icon,
+:root[data-board-theme='minimal-dark'] .btn-ghost,
+:root[data-board-theme='minimal-dark'] .status-banner {
+  background: rgba(15, 23, 42, 0.62);
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+:root[data-board-theme='minimal-dark'] .ace-toggle-btn.active,
+:root[data-board-theme='minimal-dark'] .btn-gold {
+  background: #e2e8f0;
+  color: #0f172a;
+  border-color: #f8fafc;
+}
+
+:root[data-board-theme='minimal-dark'] .modal-card {
+  background: linear-gradient(170deg, #1e293b 0%, #0f172a 100%);
+  border-color: #64748b;
+}
+
+:root[data-board-theme='minimal-dark'] .rules-item,
+:root[data-board-theme='minimal-dark'] .rules-order-demo,
+:root[data-board-theme='minimal-dark'] .stat-tile {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+:root[data-board-theme='minimal-dark'] .rules-num {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* 3. Cozy Wooden Tabletop / Library */
+:root[data-board-theme='library'] {
+  --wood-dark: #1d1109;
+  --wood-mid: #321d10;
+  --wood-highlight: #4d2f1a;
+  --felt-center: #633c22;
+  --felt-mid: #4a2c18;
+  --felt-edge: #2e1b0f;
+  --gold-bright: #f2d594;
+  --gold: #cfab63;
+  --gold-dim: #8a6a38;
+  --gold-line: rgba(207, 171, 99, 0.36);
+  --gold-soft: rgba(242, 213, 148, 0.16);
+  --text-primary: #fbf3e2;
+  --text-secondary: rgba(251, 243, 226, 0.8);
+  --text-muted: rgba(251, 243, 226, 0.56);
+}
+
+:root[data-board-theme='library'] .felt-table {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 220, 175, 0.03) 0px,
+      rgba(255, 220, 175, 0.03) 3px,
+      transparent 3px,
+      transparent 16px
+    ),
+    radial-gradient(ellipse 80% 70% at 50% 42%, var(--felt-center) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%);
+}
+
+:root[data-board-theme='library'] .modal-card {
+  background: linear-gradient(170deg, #4b2d1a 0%, #2d1a0f 100%);
+  border-color: #cfab63;
+}
+
+:root[data-board-theme='library'] .rules-item,
+:root[data-board-theme='library'] .rules-order-demo,
+:root[data-board-theme='library'] .stat-tile {
+  background: rgba(24, 13, 7, 0.45);
+  border-color: rgba(207, 171, 99, 0.24);
+}
+
+/* 4. Playful Vibrant Arcade */
+:root[data-board-theme='arcade'] {
+  --wood-dark: #171238;
+  --wood-mid: #241b5c;
+  --wood-highlight: #312e81;
+  --felt-center: #2563eb;
+  --felt-mid: #1d4ed8;
+  --felt-edge: #1e1b4b;
+  --gold-bright: #fde047;
+  --gold: #facc15;
+  --gold-dim: #eab308;
+  --gold-line: rgba(250, 204, 21, 0.5);
+  --gold-soft: rgba(250, 204, 21, 0.2);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.88);
+  --text-muted: rgba(255, 255, 255, 0.68);
+}
+
+:root[data-board-theme='arcade'] .felt-table {
+  border-width: 4px;
+  border-color: #facc15;
+  box-shadow:
+    inset 0 0 60px rgba(15, 23, 42, 0.36),
+    0 12px 0 #1e1b4b,
+    0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-board-theme='arcade'] .felt-table::before {
+  opacity: 0.14;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  mix-blend-mode: overlay;
+}
+
+:root[data-board-theme='arcade'] .btn-gold {
+  background: #facc15;
+  color: #1e1b4b;
+  border: 2px solid #1e1b4b;
+  box-shadow: 0 3px 0 #1e1b4b;
+}
+
+:root[data-board-theme='arcade'] .btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #1e1b4b;
+}
+
+:root[data-board-theme='arcade'] .metrics-bar,
+:root[data-board-theme='arcade'] .ace-toggle,
+:root[data-board-theme='arcade'] .btn-icon,
+:root[data-board-theme='arcade'] .btn-ghost,
+:root[data-board-theme='arcade'] .status-banner {
+  background: rgba(30, 27, 75, 0.72);
+  border: 2px solid rgba(250, 204, 21, 0.48);
+}
+
+:root[data-board-theme='arcade'] .modal-card {
+  background: linear-gradient(170deg, #1d4ed8 0%, #1e1b4b 100%);
+  border: 3px solid #facc15;
+  box-shadow: 0 10px 0 #0f172a, 0 28px 60px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-board-theme='arcade'] .rules-item,
+:root[data-board-theme='arcade'] .rules-order-demo,
+:root[data-board-theme='arcade'] .stat-tile {
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(250, 204, 21, 0.28);
+}
+
+/* ==========================================================================
+   Card Designs
+   ========================================================================== */
+
+/* Modern Flat Geometric Cards */
+:root[data-card-style='modern'] .card-back {
+  background: #f8fafc;
+  padding: 4px;
+  border: 1.5px solid #cbd5e1;
+}
+
+:root[data-card-style='modern'] .card-back-inner {
+  background-color: #334155;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.14) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, #334155 25%);
+  background-size: 16px 16px;
+  background-position: 8px 0, 8px 0, 0 0, 0 0;
+  border: none;
+  border-radius: 6px;
+}
+
+:root[data-card-style='modern'] .card-back-medallion {
+  background: #0f172a;
+  border: 2px solid #94a3b8;
+  box-shadow: none;
+}
+
+:root[data-card-style='modern'] .card-front {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-card-style='modern'] .card-front.is-red {
+  color: #dc2626;
+}
+
+:root[data-card-style='modern'] .card-rank-text,
+:root[data-card-style='modern'] .court-letter {
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+:root[data-card-style='modern'] .court-frame {
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+/* Vintage Cream Library Cards */
+:root[data-card-style='vintage'] .card-back {
+  background: #efe4c8;
+  padding: 5px;
+  border: 1px solid #c4a46d;
+}
+
+:root[data-card-style='vintage'] .card-back-inner {
+  background-color: #1f4d3a;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(229, 200, 134, 0.16) 0px,
+      rgba(229, 200, 134, 0.16) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(229, 200, 134, 0.16) 0px,
+      rgba(229, 200, 134, 0.16) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    radial-gradient(circle, #2a634b 0%, #193f30 70%, #112a20 100%);
+  border: 2px double rgba(235, 205, 138, 0.8);
+}
+
+:root[data-card-style='vintage'] .card-back-medallion {
+  background: radial-gradient(circle, #17382b 0%, #265944 100%);
+  border: 1.5px solid #e7c980;
+}
+
+:root[data-card-style='vintage'] .card-front {
+  background: linear-gradient(155deg, #f9f1dd 0%, #f2e4c4 60%, #e7d5af 100%);
+  border: 1.5px solid #bfa06b;
+  color: #2c2115;
+}
+
+:root[data-card-style='vintage'] .card-front::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(156, 120, 62, 0.34);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+:root[data-card-style='vintage'] .card-front.is-red {
+  color: #9b2226;
+}
+
+/* Bold Arcade Chunky Cards */
+:root[data-card-style='arcade'] .card-face {
+  border-radius: 13px;
+}
+
+:root[data-card-style='arcade'] .card-back {
+  background: #facc15;
+  padding: 5px;
+  border: 2.5px solid #1e1b4b;
+  box-shadow: 0 5px 0 #1e1b4b;
+}
+
+:root[data-card-style='arcade'] .card-back-inner {
+  border-radius: 8px;
+  background-color: #0284c7;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.22) 0px,
+    rgba(255, 255, 255, 0.22) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  border: 2px solid #1e1b4b;
+}
+
+:root[data-card-style='arcade'] .card-back-medallion {
+  background: #fb7185;
+  border: 2.5px solid #1e1b4b;
+  box-shadow: none;
+}
+
+:root[data-card-style='arcade'] .card-front {
+  background: #fffbeb;
+  border: 2.5px solid #1e1b4b;
+  color: #1e1b4b;
+  box-shadow: 0 5px 0 #1e1b4b;
+}
+
+:root[data-card-style='arcade'] .card-front.is-red {
+  color: #e11d48;
+}
+
+:root[data-card-style='arcade'] .card-rank-text,
+:root[data-card-style='arcade'] .court-letter {
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+:root[data-card-style='arcade'] .court-frame {
+  border-radius: 8px;
+  border: 2px solid #1e1b4b;
+  background: #fef08a;
+}
+
+:root[data-card-style='arcade'] .joker-frame {
+  border: 2px solid #1e1b4b;
+  background: linear-gradient(135deg, #fde047 0%, #fda4af 100%);
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .card-inner,

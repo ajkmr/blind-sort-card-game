@@ -30,9 +30,17 @@ export type BoardTheme =
   | 'minimal-light'
   | 'minimal-dark'
   | 'library'
-  | 'arcade';
+  | 'arcade'
+  | 'nature'
+  | 'marble';
 
-export type CardStyle = 'classic' | 'modern' | 'vintage' | 'arcade';
+export type CardStyle =
+  | 'classic'
+  | 'modern'
+  | 'vintage'
+  | 'arcade'
+  | 'nature'
+  | 'marble';
 
 export interface GamePreferences {
   aceMode: AceMode;

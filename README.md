@@ -18,7 +18,7 @@ A browser-based solitaire card puzzle created by Sujay, built with **Vite + Reac
 - Live conflict highlights for out-of-order cards
 - Move counter, timer, and persistent win/loss stats & streaks (`localStorage`)
 - Web Audio synthesized sound effects with mute toggle
-- Customizable **Table Themes** (Emerald Casino, Slate Light, Slate Dark, Library Wood, Vibrant Arcade) and **Card Designs** (Classic Ivory, Modern Flat, Vintage Cream, Bold Arcade)
+- Customizable **Table Themes** (Emerald Casino, Slate Light, Slate Dark, Library Wood, Vibrant Arcade, Forest Nature, Gold Marble) and **Card Designs** (Classic Ivory, Modern Flat, Vintage Cream, Bold Arcade, Botanical Leaf, Gold Marble)
 - How-to-Play rules modal and keyboard shortcuts (`Esc`, `N`, `M`, `T`, `?`)
 
 ## Development

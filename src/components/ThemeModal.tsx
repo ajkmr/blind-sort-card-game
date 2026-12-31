@@ -51,6 +51,20 @@ const BOARD_OPTIONS: BoardOption[] = [
     defaultCardStyle: 'arcade',
     swatchClass: 'theme-swatch-board-arcade',
   },
+  {
+    id: 'nature',
+    name: 'Forest Nature',
+    subtitle: 'Moss & cedar',
+    defaultCardStyle: 'nature',
+    swatchClass: 'theme-swatch-board-nature',
+  },
+  {
+    id: 'marble',
+    name: 'Gold Marble',
+    subtitle: 'Futuristic luxe',
+    defaultCardStyle: 'marble',
+    swatchClass: 'theme-swatch-board-marble',
+  },
 ];
 
 const CARD_OPTIONS: CardOption[] = [
@@ -77,6 +91,18 @@ const CARD_OPTIONS: CardOption[] = [
     name: 'Bold Arcade',
     subtitle: 'Chunky & bright',
     previewClass: 'theme-swatch-card-arcade',
+  },
+  {
+    id: 'nature',
+    name: 'Botanical Leaf',
+    subtitle: 'Sage & birch',
+    previewClass: 'theme-swatch-card-nature',
+  },
+  {
+    id: 'marble',
+    name: 'Gold Marble',
+    subtitle: 'Gilded alabaster',
+    previewClass: 'theme-swatch-card-marble',
   },
 ];
 

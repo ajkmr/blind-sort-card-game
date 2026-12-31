@@ -1327,7 +1327,7 @@ button:focus-visible {
    ========================================================================== */
 
 .theme-modal-card {
-  max-width: 580px;
+  max-width: 620px;
 }
 
 .theme-section {
@@ -1349,11 +1349,11 @@ button:focus-visible {
 }
 
 .theme-grid-boards {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .theme-grid-cards {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 @media (max-width: 580px) {
@@ -1438,6 +1438,21 @@ button:focus-visible {
   border-color: #facc15;
 }
 
+.theme-swatch-board-nature {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(163, 217, 156, 0.32) 0%, transparent 48%),
+    radial-gradient(circle at 82% 75%, rgba(212, 195, 134, 0.25) 0%, transparent 44%),
+    linear-gradient(145deg, #3b6043 0%, #24402b 58%, #182b1d 100%);
+  border-color: #9bbf8e;
+}
+
+.theme-swatch-board-marble {
+  background:
+    linear-gradient(122deg, transparent 0 28%, rgba(201, 162, 69, 0.55) 28.6%, transparent 30%, transparent 62%, rgba(148, 163, 184, 0.35) 62.6%, transparent 64%),
+    linear-gradient(155deg, #fdfdfb 0%, #f1efe9 55%, #e5e0d5 100%);
+  border-color: #c9a245;
+}
+
 .theme-swatch-cards {
   position: relative;
   width: 60px;
@@ -1510,6 +1525,30 @@ button:focus-visible {
   color: #1e1b4b;
   border: 2px solid #1e1b4b;
   box-shadow: 2px 2px 0 #1e1b4b;
+  font-family: 'Inter', sans-serif;
+}
+
+.theme-swatch-card-nature .mini-card-back {
+  background: linear-gradient(145deg, #4b7350 0%, #2a4730 100%);
+  border: 2px solid #f0ecdf;
+}
+.theme-swatch-card-nature .mini-card-front {
+  background: #f7f4eb;
+  color: #1f3327;
+  border: 1.5px solid #8aa682;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.theme-swatch-card-marble .mini-card-back {
+  background:
+    linear-gradient(125deg, transparent 35%, rgba(212, 175, 55, 0.85) 38%, transparent 42%),
+    linear-gradient(155deg, #fdfcf9 0%, #e7e3d8 100%);
+  border: 2px solid #c9a245;
+}
+.theme-swatch-card-marble .mini-card-front {
+  background: linear-gradient(155deg, #ffffff 0%, #f5f2ea 100%);
+  color: #18181b;
+  border: 1.5px solid #c9a245;
   font-family: 'Inter', sans-serif;
 }
 
@@ -1831,6 +1870,258 @@ button:focus-visible {
   border-color: rgba(250, 204, 21, 0.28);
 }
 
+/* 5. Forest Nature Botanical Backdrop */
+:root[data-board-theme='nature'] {
+  --wood-dark: #151c14;
+  --wood-mid: #212e20;
+  --wood-highlight: #324430;
+  --felt-center: #3e6445;
+  --felt-mid: #2a4730;
+  --felt-edge: #1a2d1e;
+  --gold-bright: #e5d8a8;
+  --gold: #a9be92;
+  --gold-dim: #6f8864;
+  --gold-line: rgba(169, 190, 146, 0.36);
+  --gold-soft: rgba(229, 216, 168, 0.16);
+  --text-primary: #f6f4ec;
+  --text-secondary: rgba(246, 244, 236, 0.82);
+  --text-muted: rgba(246, 244, 236, 0.58);
+}
+
+:root[data-board-theme='nature'] .felt-table {
+  background:
+    radial-gradient(ellipse 46% 42% at 12% 16%, rgba(167, 214, 152, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 46% at 88% 82%, rgba(225, 210, 148, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 75% 65% at 50% 44%, var(--felt-center) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%);
+  border-color: #7c9670;
+}
+
+:root[data-board-theme='nature'] .felt-table::before {
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d9e6c7' stroke-width='1.1' opacity='0.55'%3E%3Cpath d='M18 46c12-18 28-22 44-16-6 16-22 26-44 16z'/%3E%3Cpath d='M18 46c14-6 28-10 44-16'/%3E%3Cpath d='M52 78c8-12 18-16 30-12-4 12-15 18-30 12z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 132px 132px;
+  mix-blend-mode: soft-light;
+}
+
+:root[data-board-theme='nature'] .felt-table::after {
+  border-color: rgba(203, 219, 184, 0.25);
+}
+
+:root[data-board-theme='nature'] .btn-gold {
+  background: linear-gradient(180deg, #e7dfb8 0%, #b7c49b 100%);
+  color: #19261b;
+  border-color: rgba(246, 244, 236, 0.65);
+}
+
+:root[data-board-theme='nature'] .modal-card {
+  background: linear-gradient(170deg, #2b4731 0%, #1a2c1e 100%);
+  border-color: #a9be92;
+}
+
+:root[data-board-theme='nature'] .rules-item,
+:root[data-board-theme='nature'] .rules-order-demo,
+:root[data-board-theme='nature'] .stat-tile {
+  background: rgba(15, 28, 18, 0.48);
+  border-color: rgba(169, 190, 146, 0.24);
+}
+
+/* 6. Futuristic Gold & White Marble */
+:root[data-board-theme='marble'] {
+  --wood-dark: #e6e0d3;
+  --wood-mid: #efebe2;
+  --wood-highlight: #faf9f6;
+  --felt-center: #fdfdfb;
+  --felt-mid: #f3f0e9;
+  --felt-edge: #e7e1d4;
+  --gold-bright: #9e751f;
+  --gold: #c9a245;
+  --gold-dim: #bfa054;
+  --gold-line: rgba(201, 162, 69, 0.46);
+  --gold-soft: rgba(201, 162, 69, 0.14);
+  --text-primary: #18181b;
+  --text-secondary: #3f3f46;
+  --text-muted: #71717a;
+}
+
+:root[data-board-theme='marble'] .felt-table {
+  background:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      transparent 17%,
+      rgba(201, 162, 69, 0.26) 17.35%,
+      rgba(240, 208, 126, 0.12) 17.8%,
+      transparent 18.6%,
+      transparent 44%,
+      rgba(161, 161, 170, 0.14) 44.3%,
+      transparent 45.4%,
+      transparent 71%,
+      rgba(201, 162, 69, 0.22) 71.25%,
+      transparent 72.1%,
+      transparent 84%,
+      rgba(113, 113, 122, 0.1) 84.3%,
+      transparent 85.4%
+    ),
+    linear-gradient(
+      142deg,
+      transparent 0%,
+      transparent 31%,
+      rgba(161, 161, 170, 0.1) 31.4%,
+      transparent 32.8%,
+      transparent 61%,
+      rgba(212, 175, 55, 0.16) 61.3%,
+      transparent 62.2%
+    ),
+    radial-gradient(ellipse 80% 70% at 50% 42%, #ffffff 0%, #f5f2eb 58%, #e9e3d6 100%);
+  border: 2px solid #c9a245;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 0 60px rgba(201, 162, 69, 0.12),
+    0 20px 50px rgba(60, 48, 22, 0.16);
+}
+
+:root[data-board-theme='marble'] .felt-table::before {
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014 0.042' numOctaves='4' seed='11'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.78  0 0 0 0 0.65  0 0 0 0 0.32  0 0 0 0.34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+:root[data-board-theme='marble'] .felt-table::after {
+  border: 1px solid rgba(201, 162, 69, 0.48);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+:root[data-board-theme='marble'] .top-bar {
+  border-bottom-color: rgba(201, 162, 69, 0.3);
+}
+
+:root[data-board-theme='marble'] .table-footer {
+  border-top-color: rgba(201, 162, 69, 0.28);
+}
+
+:root[data-board-theme='marble'] .brand-emblem {
+  background: linear-gradient(145deg, #f6e09f 0%, #c9a245 100%);
+  color: #18181b;
+  border: 1px solid #b89132;
+  box-shadow: 0 3px 10px rgba(201, 162, 69, 0.32);
+}
+
+:root[data-board-theme='marble'] .brand-title {
+  color: #18181b;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+:root[data-board-theme='marble'] .metrics-bar,
+:root[data-board-theme='marble'] .ace-toggle,
+:root[data-board-theme='marble'] .btn-icon,
+:root[data-board-theme='marble'] .btn-ghost,
+:root[data-board-theme='marble'] .status-banner {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(201, 162, 69, 0.48);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
+  color: #18181b;
+}
+
+:root[data-board-theme='marble'] .ace-toggle-btn.active,
+:root[data-board-theme='marble'] .btn-gold {
+  background: linear-gradient(135deg, #f3d78c 0%, #c9a245 55%, #b58d32 100%);
+  color: #18181b;
+  border-color: #a88227;
+  box-shadow: 0 4px 12px rgba(201, 162, 69, 0.32);
+}
+
+:root[data-board-theme='marble'] .status-banner.tone-gold {
+  background: rgba(254, 249, 231, 0.92);
+  border-color: #c9a245;
+}
+
+:root[data-board-theme='marble'] .status-banner.tone-conflict {
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+
+:root[data-board-theme='marble'] .status-banner.tone-win {
+  background: #ecfdf5;
+  border-color: #059669;
+}
+
+:root[data-board-theme='marble'] .status-text strong,
+:root[data-board-theme='marble'] .metric-streak {
+  color: #8a6417;
+}
+
+:root[data-board-theme='marble'] .status-keep-btn {
+  background: linear-gradient(135deg, #f3d78c 0%, #c9a245 100%);
+  color: #18181b;
+  border-color: #a88227;
+}
+
+:root[data-board-theme='marble'] .status-conflict-count {
+  color: #b91c1c;
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+:root[data-board-theme='marble'] .row-label,
+:root[data-board-theme='marble'] .row-label-num,
+:root[data-board-theme='marble'] .row-spacer {
+  color: #8a6d2f;
+}
+
+:root[data-board-theme='marble'] .board-row.is-active-row .row-label,
+:root[data-board-theme='marble'] .board-row.is-active-row .row-label-num {
+  color: #18181b;
+}
+
+:root[data-board-theme='marble'] .card-slot::before {
+  background: rgba(201, 162, 69, 0.06);
+  border-color: rgba(201, 162, 69, 0.34);
+}
+
+:root[data-board-theme='marble'] .card-slot-index {
+  color: rgba(138, 100, 23, 0.42);
+}
+
+:root[data-board-theme='marble'] .modal-card {
+  background: linear-gradient(165deg, #ffffff 0%, #f5f1e8 100%);
+  border: 1.5px solid #c9a245;
+  color: #18181b;
+  box-shadow: 0 28px 64px rgba(60, 48, 22, 0.24);
+}
+
+:root[data-board-theme='marble'] .modal-title,
+:root[data-board-theme='marble'] .stat-tile-value {
+  color: #8a6417;
+}
+
+:root[data-board-theme='marble'] .rules-item,
+:root[data-board-theme='marble'] .rules-order-demo,
+:root[data-board-theme='marble'] .stat-tile,
+:root[data-board-theme='marble'] .theme-option {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(201, 162, 69, 0.32);
+  color: #3f3f46;
+}
+
+:root[data-board-theme='marble'] .theme-option.is-active {
+  background: #fef9e7;
+  border-color: #c9a245;
+  box-shadow: 0 0 0 1.5px #c9a245, 0 6px 14px rgba(201, 162, 69, 0.2);
+}
+
+:root[data-board-theme='marble'] .rules-num {
+  background: linear-gradient(135deg, #f3d78c, #c9a245);
+  color: #18181b;
+}
+
+:root[data-board-theme='marble'] .modal-close {
+  background: #f5f2ea;
+  border-color: rgba(201, 162, 69, 0.45);
+  color: #3f3f46;
+}
+
 /* ==========================================================================
    Card Designs
    ========================================================================== */
@@ -1993,6 +2284,111 @@ button:focus-visible {
 :root[data-card-style='arcade'] .joker-frame {
   border: 2px solid #1e1b4b;
   background: linear-gradient(135deg, #fde047 0%, #fda4af 100%);
+}
+
+/* Botanical Nature Cards */
+:root[data-card-style='nature'] .card-back {
+  background: #f2eee2;
+  padding: 5px;
+  border: 1.5px solid #96b08a;
+}
+
+:root[data-card-style='nature'] .card-back-inner {
+  background-color: #2f5236;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='%23dce8c8' fill-opacity='0.2'%3E%3Cpath d='M18 5c5 6 7 11 0 18-7-7-5-12 0-18z'/%3E%3Cpath d='M6 26c4-5 8-6 12-2-4 5-8 6-12 2z'/%3E%3Cpath d='M30 26c-4-5-8-6-12-2 4 5 8 6 12 2z'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle, #46734d 0%, #2b4a31 68%, #1c3321 100%);
+  background-size: 32px 32px, 100% 100%;
+  border: 1.5px solid rgba(220, 232, 200, 0.72);
+}
+
+:root[data-card-style='nature'] .card-back-medallion {
+  background: radial-gradient(circle, #213a26 0%, #3a6140 100%);
+  border: 1.5px solid #dbe4b9;
+}
+
+:root[data-card-style='nature'] .card-front {
+  background: linear-gradient(160deg, #faf8f1 0%, #f1ede0 100%);
+  border: 1.5px solid #95ad8a;
+  color: #1f3526;
+}
+
+:root[data-card-style='nature'] .card-front.is-red {
+  color: #a93232;
+}
+
+:root[data-card-style='nature'] .court-frame {
+  border-color: rgba(47, 82, 54, 0.25);
+  background: linear-gradient(180deg, rgba(149, 173, 138, 0.16) 0%, rgba(149, 173, 138, 0.05) 50%, rgba(149, 173, 138, 0.16) 100%);
+}
+
+:root[data-card-style='nature'] .joker-frame {
+  border-color: #7e9a71;
+  background: radial-gradient(circle, rgba(169, 190, 146, 0.24) 0%, rgba(229, 216, 168, 0.08) 100%);
+}
+
+/* Futuristic Gold & White Marble Cards */
+:root[data-card-style='marble'] .card-back {
+  background: #ffffff;
+  padding: 4px;
+  border: 1.5px solid #c9a245;
+  box-shadow: 0 5px 14px rgba(60, 48, 22, 0.18);
+}
+
+:root[data-card-style='marble'] .card-back-inner {
+  background-color: #f6f3ec;
+  background-image:
+    linear-gradient(125deg, transparent 0 26%, rgba(201, 162, 69, 0.65) 26.8%, rgba(243, 215, 140, 0.35) 27.6%, transparent 29%),
+    linear-gradient(125deg, transparent 0 64%, rgba(148, 163, 184, 0.35) 64.8%, transparent 66.2%),
+    repeating-linear-gradient(45deg, rgba(201, 162, 69, 0.14) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-45deg, rgba(201, 162, 69, 0.14) 0 1px, transparent 1px 11px),
+    linear-gradient(160deg, #ffffff 0%, #ebe5d8 100%);
+  border: 1.5px solid #c9a245;
+}
+
+:root[data-card-style='marble'] .card-back-medallion {
+  background: linear-gradient(145deg, #18181b 0%, #2d2a22 100%);
+  border: 1.5px solid #e6c66e;
+  box-shadow: 0 0 12px rgba(201, 162, 69, 0.35);
+}
+
+:root[data-card-style='marble'] .card-front {
+  background:
+    linear-gradient(132deg, transparent 0 42%, rgba(201, 162, 69, 0.14) 42.6%, transparent 44%),
+    linear-gradient(132deg, transparent 0 74%, rgba(161, 161, 170, 0.1) 74.5%, transparent 76%),
+    linear-gradient(160deg, #ffffff 0%, #f7f4ec 58%, #eee8da 100%);
+  border: 1.5px solid #c9a245;
+  color: #18181b;
+  box-shadow: 0 4px 14px rgba(60, 48, 22, 0.16);
+}
+
+:root[data-card-style='marble'] .card-front::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(201, 162, 69, 0.36);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+:root[data-card-style='marble'] .card-front.is-red {
+  color: #b91c1c;
+}
+
+:root[data-card-style='marble'] .card-rank-text,
+:root[data-card-style='marble'] .court-letter {
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+:root[data-card-style='marble'] .court-frame {
+  border: 1px solid rgba(201, 162, 69, 0.52);
+  background: linear-gradient(180deg, rgba(243, 215, 140, 0.18) 0%, rgba(255, 255, 255, 0.25) 50%, rgba(201, 162, 69, 0.16) 100%);
+}
+
+:root[data-card-style='marble'] .joker-frame {
+  border: 1.5px solid #c9a245;
+  background: linear-gradient(145deg, rgba(250, 232, 174, 0.32) 0%, rgba(255, 255, 255, 0.6) 100%);
 }
 
 /* Reduced motion support */

@@ -14,6 +14,8 @@ const VALID_BOARD_THEMES: BoardTheme[] = [
   'minimal-dark',
   'library',
   'arcade',
+  'nature',
+  'marble',
 ];
 
 const VALID_CARD_STYLES: CardStyle[] = [
@@ -21,6 +23,8 @@ const VALID_CARD_STYLES: CardStyle[] = [
   'modern',
   'vintage',
   'arcade',
+  'nature',
+  'marble',
 ];
 
 export const DEFAULT_STATS: GameStats = {
